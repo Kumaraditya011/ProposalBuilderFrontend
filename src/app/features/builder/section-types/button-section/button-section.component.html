@@ -1,0 +1,29 @@
+<div class="d-flex align-items-center gap-3 mx-auto my-4" style="max-width: 400px;">
+  <input
+    [(ngModel)]="data.text"
+    [readonly]="readOnly"
+    placeholder="Button text"
+    class="form-control"
+    [class.bg-light]="readOnly"
+    [class.border-secondary]="readOnly"
+    [class.text-muted]="readOnly"
+  />
+
+  <input
+    type="color"
+    [(ngModel)]="data.color"
+    [disabled]="readOnly"
+    class="form-control form-control-color p-0"
+    style="width: 50px; height: 38px; border-radius: 0.375rem; cursor: pointer;"
+    [class.opacity-50]="readOnly"
+  />
+
+  <button
+    class="btn btn-primary fw-bold"
+    [disabled]="readOnly"
+    [style.backgroundColor]="data.color || '#0d6efd'"
+    [style.borderColor]="data.color || '#0d6efd'"
+  >
+    {{ data.text || 'Button' }}
+  </button>
+</div>

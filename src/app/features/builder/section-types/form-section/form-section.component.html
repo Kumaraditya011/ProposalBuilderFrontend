@@ -1,0 +1,43 @@
+<!-- Layout Toggle -->
+<div *ngIf="!readOnly" style="text-align: right; margin-bottom: 1rem;">
+  <label style="font-weight: 600; margin-right: 0.5rem;">Layout:</label>
+  <select [(ngModel)]="layoutMode">
+    <option value="grid">Grid</option>
+    <option value="stacked">Stacked</option>
+  </select>
+</div>
+
+<!-- EDIT MODE -->
+<ng-container *ngIf="!readOnly; else previewTemplate">
+  <form class="dynamic-form" [ngClass]="layoutMode">
+    <div class="form-row" *ngFor="let field of data.fields; let i = index">
+      <label>{{ field.label }}</label>
+
+      <ng-container [ngSwitch]="field.type">
+        <input *ngSwitchCase="'text'" type="text" [(ngModel)]="field.value" name="field-{{ i }}" />
+        <input *ngSwitchCase="'number'" type="number" [(ngModel)]="field.value" name="field-{{ i }}" />
+        <textarea *ngSwitchCase="'textarea'" [(ngModel)]="field.value" name="field-{{ i }}"></textarea>
+        <input *ngSwitchDefault type="text" [(ngModel)]="field.value" name="field-{{ i }}" />
+      </ng-container>
+
+      <button type="button" class="remove-btn" (click)="removeField(i)">
+        Remove
+      </button>
+    </div>
+  </form>
+
+  <button type="button" class="add-btn" (click)="addField()">Add Field</button>
+</ng-container>
+
+<!-- PREVIEW MODE -->
+<ng-template #previewTemplate>
+  <form class="dynamic-form" [ngClass]="layoutMode">
+    <div class="form-row" *ngFor="let field of data.fields">
+      <label>{{ field.label }}</label>
+      <div class="preview-value">{{ field.value }}</div>
+    </div>
+  </form>
+</ng-template>
+
+
+<!-- layout changes not visible in preview mode  -->

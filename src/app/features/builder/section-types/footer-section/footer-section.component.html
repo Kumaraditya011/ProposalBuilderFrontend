@@ -1,0 +1,177 @@
+<!-- <div
+  class="footer-section card p-4 mx-auto my-4"
+  [class.readonly]="readOnly"
+  [ngStyle]="{
+    'text-align': data.alignment || 'center',
+    'font-family': data.fontFamily || 'Arial, sans-serif'
+  }"
+  style="max-width: 700px;"
+>
+  <h3 class="mb-4 text-primary" *ngIf="!readOnly">Edit Footer</h3>
+
+  <input
+    type="text"
+    class="form-control mb-3"
+    [(ngModel)]="data.companyName"
+    placeholder="Company Name"
+    [readonly]="readOnly"
+    [ngStyle]="{ 'font-size': fontSizeMap[data.fontSize ?? 'medium'] }"
+  />
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold" *ngIf="data.links.length > 0">Links:</label>
+    <div *ngFor="let link of data.links; let i = index" class="input-group mb-2">
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="data.links[i]"
+        placeholder="Link"
+        [readonly]="readOnly"
+        [ngStyle]="{ 'font-size': fontSizeMap[data.fontSize ?? 'medium'] }"
+      />
+      <button
+        class="btn btn-outline-danger"
+        type="button"
+        (click)="removeLink(i)"
+        *ngIf="!readOnly"
+        title="Remove Link"
+      >
+        &times;
+      </button>
+    </div>
+    <button
+      class="btn btn-primary btn-sm"
+      type="button"
+      (click)="addLink()"
+      *ngIf="!readOnly"
+    >
+      + Add Link
+    </button>
+  </div>
+
+  <textarea
+    class="form-control mb-3"
+    rows="3"
+    [(ngModel)]="data.contact"
+    placeholder="Contact Info"
+    [readonly]="readOnly"
+    [ngStyle]="{ 'font-size': fontSizeMap[data.fontSize ?? 'medium'] }"
+  ></textarea>
+
+  <input
+    type="text"
+    class="form-control"
+    [(ngModel)]="data.copyright"
+    placeholder="© Copyright Text"
+    [readonly]="readOnly"
+    [ngStyle]="{ 'font-size': fontSizeMap[data.fontSize ?? 'medium'] }"
+  />
+</div> -->
+
+<div class="footer-section" style="max-width: 720px; margin: auto; padding: 1.5rem;">
+  <ng-container *ngIf="!readOnly; else footerPreview">
+    <h3 class="mb-4 text-primary">Edit Footer</h3>
+
+    <input
+      type="text"
+      class="input"
+      [(ngModel)]="data.companyName"
+      placeholder="Company Name"
+      aria-label="Company Name"
+    />
+
+    <div class="mb-3">
+      <label class="fw-semibold" *ngIf="data.links.length > 0">Links:</label>
+      <div *ngFor="let link of data.links; let i = index" class="form-grid">
+        <input
+          type="text"
+          class="input"
+          [(ngModel)]="data.links[i]"
+          placeholder="Link"
+          aria-label="Footer Link"
+        />
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+          (click)="removeLink(i)"
+          title="Remove Link"
+        >
+          &times;
+        </button>
+      </div>
+      <button
+        class="btn btn-primary btn-sm mt-2"
+        type="button"
+        (click)="addLink()"
+      >
+        + Add Link
+      </button>
+    </div>
+
+    <textarea
+      class="input"
+      rows="3"
+      [(ngModel)]="data.contact"
+      placeholder="Contact Info"
+      aria-label="Contact Info"
+    ></textarea>
+
+    <input
+      type="text"
+      class="input"
+      [(ngModel)]="data.copyright"
+      placeholder="© Copyright Text"
+      aria-label="Copyright"
+    />
+
+    <div class="form-grid mt-3">
+      <label>
+        <span>Alignment</span>
+        <select [(ngModel)]="data.alignment" class="input">
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Family</span>
+        <select [(ngModel)]="data.fontFamily" class="input">
+          <option *ngFor="let font of fontFamilies" [value]="font.value">{{ font.label }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Size</span>
+        <select [(ngModel)]="data.fontSize" class="input">
+          <option *ngFor="let size of fontSizes" [value]="size.value">{{ size.label }}</option>
+        </select>
+      </label>
+    </div>
+  </ng-container>
+
+  <ng-template #footerPreview>
+    <div
+      class="preview-box"
+      [ngClass]="{
+        'text-left': data.alignment === 'left',
+        'text-center': data.alignment === 'center',
+        'text-right': data.alignment === 'right'
+      }"
+      [ngStyle]="{
+        'font-family': data.fontFamily,
+        'font-size': fontSizeMap[data.fontSize]
+      }"
+    >
+      <p class="preview-title">{{ data.companyName || 'Company Name' }}</p>
+
+      <div *ngIf="data.links.length > 0">
+        <p class="preview-subtitle" *ngFor="let link of data.links">{{ link }}</p>
+      </div>
+
+      <p class="preview-subtitle" *ngIf="data.contact">{{ data.contact }}</p>
+
+      <p class="preview-subtitle" *ngIf="data.copyright">{{ data.copyright }}</p>
+    </div>
+  </ng-template>
+</div>

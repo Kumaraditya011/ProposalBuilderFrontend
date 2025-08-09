@@ -1,0 +1,54 @@
+<div class="preview-page-wrapper">
+  
+  <header class="preview-header fixed-header" *ngIf="calledFrom!='editor'">
+    <div class="header-nav">
+      <button class="preview-btn back-btn" (click)="goToDashBoard()" *ngIf="!calledFrom">
+        <i class="fas fa-arrow-left"></i>
+        <span>Dashboard</span>
+      </button>
+      <button class="preview-btn back-btn" (click)="goToBuilder()" *ngIf="calledFrom=='builder'">
+        <i class="fas fa-pencil-alt"></i>
+        <span>Back to Builder</span>
+      </button>
+    </div>
+    
+    <h1 class="preview-title" *ngIf="calledFrom=='builder'">Document Preview</h1>
+    
+    <!-- <div class="header-actions">
+      <button class="preview-btn primary-btn" (click)="generatePdf()">
+        <i class="fas fa-file-download"></i>
+        <span>Download PDF</span>
+      </button>
+      <button class="preview-btn primary-btn edit-btn" (click)="editPage()" *ngIf="calledFrom=='dashboard'">
+        <i class="fas fa-pencil-alt"></i>
+        <span>Edit Document</span>
+      </button>
+    </div> -->
+  </header>
+
+  <main class="preview-document-container">
+    <div class="document-page">
+      <div class="document-content">
+        <div *ngFor="let section of sections">
+          <ng-container [ngSwitch]="section.type">
+            <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>
+            <app-image-section *ngSwitchCase="'image'" [data]="section.data" [readOnly]="true"></app-image-section>
+            <app-video-section *ngSwitchCase="'video'" [data]="section.data" [readOnly]="true"></app-video-section>
+            <app-button-section *ngSwitchCase="'button'" [data]="section.data" [readOnly]="true"></app-button-section>
+            <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="true"></app-header-section>
+            <app-form-section *ngSwitchCase="'form'" [data]="section.data" [readOnly]="true"></app-form-section>
+            <app-carousel-section *ngSwitchCase="'carousel'" [data]="section.data" [readOnly]="true"></app-carousel-section>
+            <app-testimonial-section *ngSwitchCase="'testimonial'" [data]="section.data" [readOnly]="true"></app-testimonial-section>
+            <app-gallery-section *ngSwitchCase="'gallery'" [data]="section.data" [readOnly]="true"></app-gallery-section>
+            <app-map-section *ngSwitchCase="'map'" [data]="section.data" [readOnly]="true"></app-map-section>
+            <app-table-section *ngSwitchCase="'table'" [data]="section.data" [readOnly]="true"></app-table-section>
+            <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="true"></app-pricing-section>
+            <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="true"></app-footer-section>
+            <app-divider-section *ngSwitchCase="'divider'"></app-divider-section>
+            <div *ngSwitchDefault>Unsupported section: {{ section.type }}</div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

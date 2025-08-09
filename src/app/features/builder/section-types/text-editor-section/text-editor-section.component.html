@@ -1,0 +1,25 @@
+<div class="mb-4">
+  <ng-container *ngIf="!readOnly; else previewMode">
+<div>
+    <!-- [(ngModel)]="data.text" -->
+  <quill-editor #editor
+      
+      placeholder="Enter Text"
+      [styles]="{ height: '250px',width:'800px' }"
+      (ngModelChange)="onEditorContentChanged($event)"
+      (onSelectionChanged)="onSelectionChanged($event)"
+      (onContentChanged)="onContentChanged($event)"
+      [modules]="modules"
+    ></quill-editor>
+</div>
+  
+  </ng-container>
+
+  <ng-template #previewMode>
+    <div
+      class="p-3"
+      [innerHTML]="data.text"
+      
+    ></div>
+  </ng-template>
+</div>

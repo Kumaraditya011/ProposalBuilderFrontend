@@ -1,0 +1,48 @@
+.header-section {
+  max-width: 720px;
+  margin: auto;
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.preview-box {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  /* background-color: #f9f9f9; */
+  /* border-radius: 8px; */
+}
+
+.preview-title {
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.preview-subtitle {
+  color: #555;
+}
+
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}

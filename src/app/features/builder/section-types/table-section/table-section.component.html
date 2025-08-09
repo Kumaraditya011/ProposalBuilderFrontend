@@ -1,0 +1,93 @@
+<div class="table-section p-3 border rounded bg-white">
+
+  <!-- Editable Title -->
+  <div class="mb-3">
+    <div *ngIf="!readOnly; else showTitle">
+      <input
+        type="text"
+        class="form-control form-control-lg"
+        [(ngModel)]="data.title"
+        placeholder="Enter table title"
+      />
+    </div>
+    <ng-template #showTitle>
+      <h3 class="h4">{{ data.title || 'Untitled Table' }}</h3>
+    </ng-template>
+  </div>
+
+  <!-- Editable Table -->
+  <div *ngIf="!readOnly; else viewMode">
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th *ngFor="let header of data.headers; let i = index; trackBy: trackByIndex">
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="data.headers[i]"
+                  (click)="$event.stopPropagation()"
+                  placeholder="Header"
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  (click)="removeColumn(i)"
+                >
+                  &times;
+                </button>
+              </div>
+            </th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of data.rows; let rowIndex = index; trackBy: trackByIndex">
+            <td *ngFor="let cell of row; let colIndex = index; trackBy: trackByIndex">
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="data.rows[rowIndex][colIndex]"
+                (click)="$event.stopPropagation()"
+                placeholder="Value"
+              />
+            </td>
+            <td class="text-center">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                (click)="removeRow(rowIndex)"
+              >
+                Remove Row
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex gap-2 mt-2">
+      <button class="btn btn-primary" (click)="addColumn()">Add Column</button>
+      <button class="btn btn-success" (click)="addRow()">Add Row</button>
+    </div>
+  </div>
+
+  <!-- Read-Only Table -->
+  <ng-template #viewMode>
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead class="table-light">
+          <tr>
+            <th *ngFor="let header of data.headers">{{ header }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of data.rows">
+            <td *ngFor="let cell of row">{{ cell }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-template>
+</div>

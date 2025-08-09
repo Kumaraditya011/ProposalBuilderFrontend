@@ -1,0 +1,46 @@
+<div class="map-section space-y-4">
+    <h3 class="text-xl font-semibold">Map Section</h3>
+  
+    <!-- Editable Mode -->
+    <ng-container *ngIf="!readOnly; else previewMode">
+      <input
+        type="text"
+        [(ngModel)]="data.location"
+        placeholder="Enter a location"
+        class="w-full border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+  
+      <div class="map-frame mt-4">
+        <iframe
+          *ngIf="data.location"
+          [src]="mapUrl"
+          width="100%"
+          height="300"
+          class="rounded-md border"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </ng-container>
+  
+    <!-- ReadOnly Preview -->
+    <ng-template #previewMode>
+      <p class="text-gray-700"><strong>Location:</strong> {{ data.location }}</p>
+      <div class="map-frame mt-2">
+        <iframe
+          *ngIf="data.location"
+          [src]="mapUrl"
+          width="100%"
+          height="300"
+          class="rounded-md border"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </ng-template>
+  </div>
+  

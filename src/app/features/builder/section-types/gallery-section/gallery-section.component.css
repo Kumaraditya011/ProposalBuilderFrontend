@@ -1,0 +1,118 @@
+.gallery-section {
+    background: #fff;
+    padding: 1.2rem;
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .gallery-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #222;
+    font-weight: 700;
+  }
+  
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  
+  .gallery-item {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 280px;
+  }
+  
+  .gallery-item label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #444;
+  }
+  
+  .gallery-item input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+  }
+  
+  .gallery-item input:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+  }
+  
+  .preview img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    object-fit: cover;
+    max-height: 180px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .add-btn, .remove-btn {
+    padding: 0.4rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  
+  .add-btn {
+    background-color: #007bff;
+    margin-top: 1rem;
+    display: inline-block;
+  }
+  
+  .add-btn:hover:not(:disabled) {
+    background-color: #0056b3;
+  }
+  
+  .remove-btn {
+    background-color: #dc3545;
+    width: 100%;
+    margin-top: auto;
+    align-self: stretch;
+  }
+  
+  .remove-btn:hover:not(:disabled) {
+    background-color: #c82333;
+  }
+  
+  /* Readonly Mode Styling */
+  .gallery-item.readonly {
+    background: #f0f0f0;
+    border-color: #ccc;
+    cursor: default;
+  }
+  
+  .gallery-item.readonly input {
+    border-color: transparent;
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+    color: #555;
+    font-style: italic;
+  }
+  
+  .gallery-item.readonly .remove-btn,
+  .gallery-section .add-btn {
+    display: none;
+  }
+  

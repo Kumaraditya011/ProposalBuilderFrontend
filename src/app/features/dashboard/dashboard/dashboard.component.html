@@ -1,0 +1,46 @@
+<div class="modern-dashboard-container">
+  
+  <!-- Dashboard Header -->
+  <header class="modern-dashboard-header">
+    <h1 class="modern-page-title">My Documents</h1>
+    <button class="modern-btn btn-accent create-document-btn" (click)="goToBuilder()">
+      <i class="fas fa-plus"></i>
+      <span>Create New Document</span>
+    </button>
+  </header>
+
+  <!-- Content Area -->
+  <main class="modern-dashboard-content">
+
+    <!-- Empty State View -->
+    <div *ngIf="pages.length === 0" class="modern-empty-state">
+      <div class="empty-state-card">
+        <i class="far fa-folder-open empty-state-icon"></i>
+        <h2>No documents found.</h2>
+        <p>Get started by creating your first PDF document.</p>
+        <button class="modern-btn btn-accent" (click)="goToBuilder()">
+          <i class="fas fa-file-alt"></i> Create First Document
+        </button>
+      </div>
+    </div>
+
+    <!-- Document Grid View -->
+    <div *ngIf="pages.length > 0" class="document-grid">
+      <div class="document-card" *ngFor="let page of pages">
+        <div class="card-icon-container">
+          <i class="fas fa-file-pdf card-icon"></i>
+        </div>
+        <div class="card-details">
+          <h3 class="document-name">{{ page.name }}</h3>
+          <span class="document-metadata">Last Modified: {{ page.lastModified | date:'mediumDate' }}</span>
+        </div>
+        <div class="card-actions">
+          <button class="modern-btn btn-outline" (click)="previewPage(page.id)">Preview</button>
+          <button class="modern-btn btn-outline" (click)="editPage(page.id)">Edit</button>
+          <button class="modern-btn btn-danger" (click)="deletePage(page.id)">Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>

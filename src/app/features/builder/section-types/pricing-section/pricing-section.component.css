@@ -1,0 +1,13 @@
+.pricing-section {
+  padding: 1rem;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+.card-body {
+  padding: 1.25rem;
+}

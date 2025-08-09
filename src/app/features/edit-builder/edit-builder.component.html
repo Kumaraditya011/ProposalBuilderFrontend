@@ -1,0 +1,112 @@
+<div class="editor-page-wrapper">
+  
+    <!-- Editor Fixed Header -->
+    <header class="editor-header">
+      <h1 class="editor-title">Document Editor</h1>
+      <div class="editor-actions">
+        <!-- New Dashboard button -->
+        <button class="editor-btn btn-secondary" (click)="goToDashboard()">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="editor-btn btn-primary" (click)="update()">
+          <i class="fas fa-save"></i>
+          <span>Save & Update</span>
+        </button>
+        <button class="editor-btn btn-secondary" (click)="goToPreview()">
+          <i class="fas fa-eye"></i>
+          <span>Preview</span>
+        </button>
+        <button class="editor-btn btn-secondary" (click)="generatePdf()">
+          <i class="fas fa-file-export"></i>
+          <span>Export PDF</span>
+        </button>
+      </div>
+    </header>
+  
+    <!-- Main Editor Container -->
+    <div class="editor-layout">
+  
+      <!-- Sidebar with draggable sections -->
+      <aside class="editor-sidebar">
+        <h3 class="sidebar-title">Available Sections</h3>
+        <div
+          class="sidebar-sections"
+          cdkDropList
+          [cdkDropListData]="sidebarSections"
+          [cdkDropListConnectedTo]="['builderList']"
+        >
+          <div
+            *ngFor="let section of sidebarSections"
+            class="sidebar-item"
+            cdkDrag
+            [cdkDragData]="section"
+            tabindex="0"
+            role="button"
+            [attr.aria-label]="'Drag ' + section.name"
+          >
+            <i class="fas fa-grip-lines"></i>
+            <span class="sidebar-item-name">{{ section.name }}</span>
+          </div>
+        </div>
+      </aside>
+  
+      <!-- Builder drop area -->
+      <main class="editor-builder-area">
+        <h3 class="builder-title">Page Builder</h3>
+    
+        <div class="builder-drop-zone" cdkDropList id="builderList" [cdkDropListData]="this.pageData.sections" [cdkDropListConnectedTo]="['sidebar']" (cdkDropListDropped)="drop($event)">
+          
+          <!-- Render added sections -->
+          <div class="builder-section" *ngFor="let section of this.pageData.sections; let i = index" cdkDrag>
+            <div class="section-drag-handle" cdkDragHandle>
+              <i class="fas fa-grip-vertical"></i>
+            </div>
+            <div class="section-content-wrapper">
+              <div class="section-header">
+                <h4 class="section-title">{{ section.name }}</h4>
+                <button
+                  class="remove-btn"
+                  [attr.aria-label]="'Remove ' + section.name"
+                  (click)="removeSection(i)"
+                >
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+        
+              <div class="section-component-container">
+                <!-- Dynamic section component rendering -->
+                <ng-container [ngSwitch]="section.type">
+                  <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="false"></app-text-section>
+                  <app-image-section *ngSwitchCase="'image'" [data]="section.data" (dataChange)="updateSectionData(i, $event)" [readOnly]="false"></app-image-section>
+                  <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="false"></app-header-section>
+                  <app-table-section *ngSwitchCase="'table'" [data]="section.data" (dataChange)="updateSectionData(i, $event)" [readOnly]="false"></app-table-section>
+                  <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="false"></app-pricing-section>
+                  <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="false"></app-footer-section>
+                  <app-divider-section *ngSwitchCase="'divider'" [readOnly]="false"></app-divider-section>
+                  <div *ngSwitchDefault>Section type "{{ section.type }}" not implemented.</div>
+                </ng-container>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+  
+    </div>
+  </div>
+
+   <!-- preview-modal.component.html -->
+<div class="modal fade" id="editPreviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Preview</h5>
+          <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Modal Content -->
+          <app-page-preview [calledFrom]="'editor'" ></app-page-preview>
+        </div>
+      </div>
+    </div>
+  </div>

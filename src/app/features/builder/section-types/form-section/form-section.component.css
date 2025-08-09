@@ -1,0 +1,75 @@
+/* Main form container */
+.dynamic-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Grid layout */
+.dynamic-form.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Each form row in grid */
+.dynamic-form.grid .form-row {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Stacked layout */
+.dynamic-form.stacked .form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+/* Labels */
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* Inputs and textarea */
+input, textarea {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+/* Remove button */
+.remove-btn {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  background-color: #dc3545;
+  color: #fff;
+  padding: 0.3rem 0.7rem;
+  border: none;
+  border-radius: 3px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Add button */
+.add-btn {
+  margin-top: 1rem;
+  background-color: #28a745;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Preview mode */
+.preview-value {
+  padding: 0.5rem;
+  background-color: #f7f7f7;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+}

@@ -1,0 +1,59 @@
+<div class="video-section space-y-4">
+    <!-- Editable Mode -->
+    <ng-container *ngIf="!readOnly; else previewMode">
+      <div class="flex items-center gap-2">
+        <input
+          type="text"
+          placeholder="Enter YouTube or video URL"
+          [(ngModel)]="newVideoUrl"
+          (keyup.enter)="addVideo()"
+          class="flex-1 border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        <button
+          (click)="addVideo()"
+          class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+        >
+          Add Video
+        </button>
+      </div>
+  
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4" *ngIf="data.videos.length">
+        <div
+          *ngFor="let video of data.videos; let i = index"
+          class="relative rounded overflow-hidden shadow"
+        >
+          <iframe
+            [src]="video | safeUrl"
+            class="w-full aspect-video"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+          <button
+            type="button"
+            class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full hover:bg-red-600"
+            (click)="removeVideo(i)"
+          >
+            ×
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  
+    <!-- ReadOnly Mode -->
+    <ng-template #previewMode>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div
+          *ngFor="let video of data.videos"
+          class="rounded overflow-hidden shadow"
+        >
+          <iframe
+            [src]="video | safeUrl"
+            class="w-full aspect-video"
+            frameborder="0"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  

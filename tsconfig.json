@@ -12,6 +12,7 @@
     "esModuleInterop": true,
     "sourceMap": true,
     "declaration": false,
+    "typeRoots": ["node_modules/@types", "src/custom-typings"],
     "experimentalDecorators": true,
     "moduleResolution": "node",
     "importHelpers": true,

@@ -1,0 +1,66 @@
+<div class="mb-4">
+  <ng-container *ngIf="!readOnly; else previewMode">
+ 
+    <div class="form-group mb-3">
+      <label for="textArea" class="form-label fw-semibold">Content</label>
+      <textarea
+        id="textArea"
+        class="form-control"
+        rows="5"
+        [(ngModel)]="data.text"
+        placeholder="Enter your content..."
+      ></textarea>
+    </div>
+
+
+    <div class="form-group mb-3">
+      <label for="alignmentSelect" class="form-label fw-semibold">Text Alignment</label>
+      <select id="alignmentSelect" class="form-select" [(ngModel)]="data.alignment">
+        <option value="left">Left</option>
+        <option value="center">Center</option>
+        <option value="right">Right</option>
+      </select>
+    </div>
+
+  
+    <div class="form-group mb-3">
+      <label for="fontSizeSelect" class="form-label fw-semibold">Font Size</label>
+      <select id="fontSizeSelect" class="form-select" [(ngModel)]="data.fontSize">
+        <option *ngFor="let size of fontSizes" [value]="size.value">
+          {{ size.label }} ({{ size.value }})
+        </option>
+      </select>
+    </div>
+
+
+    <div class="form-group mb-3">
+      <label for="fontFamilySelect" class="form-label fw-semibold">Font Family</label>
+      <select id="fontFamilySelect" class="form-select" [(ngModel)]="data.fontFamily">
+        <option *ngFor="let family of fontFamilies" [value]="family.value">
+          {{ family.label }}
+        </option>
+      </select>
+    </div>
+  </ng-container>
+
+
+  <ng-template #previewMode>
+    <div
+      class=" p-3  "
+      [ngStyle]="{
+        'text-align': data.alignment,
+        'font-size': data.fontSize,
+        'font-family': data.fontFamily,
+        'white-space': 'pre-line'
+      }"
+    >
+      <p class="mb-0">{{ data.text }}</p>
+    </div>
+  </ng-template>
+</div>
+
+
+
+
+
+

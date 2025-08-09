@@ -1,0 +1,85 @@
+<!-- <div class="image-section space-y-4">
+
+  <ng-container *ngIf="!readOnly; else previewMode">
+  
+    <label class="upload-btn">
+      Upload Images
+      <input type="file" multiple (change)="onFileSelected($event)" hidden />
+    </label>
+
+   
+    <div class="alignment-control">
+      <label for="alignSelect">Align:</label>
+      <select id="alignSelect" [(ngModel)]="data.alignment" class="align-dropdown">
+        <option value="left">Left</option>
+        <option value="center">Center</option>
+        <option value="right">Right</option>
+      </select>
+    </div>
+
+  
+    <div class="images-preview" [ngClass]="alignmentClass" *ngIf="data.images?.length">
+      <div class="image-thumb" *ngFor="let img of data.images; let i = index">
+        <img [src]="img" alt="Uploaded image" />
+        <button
+          type="button"
+          class="remove-btn"
+          (click)="removeImage(i)"
+          aria-label="Remove Image"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+
+  <ng-template #previewMode>
+    <div class="images-preview" [ngClass]="alignmentClass" *ngIf="data.images?.length; else noImages">
+      <div class="image-thumb" *ngFor="let img of data.images">
+        <img [src]="img" alt="Image preview" />
+      </div>
+    </div>
+
+    <ng-template #noImages>
+      <p class="text-gray-500 italic">No images uploaded.</p>
+    </ng-template>
+  </ng-template>
+</div> -->
+
+
+<div class="image-section">
+  <!-- Edit Mode -->
+  <ng-container *ngIf="!readOnly; else previewMode">
+    <label class="upload-btn">
+      Upload Images
+      <input type="file" multiple (change)="onFileSelected($event)" hidden />
+    </label>
+
+    <div class="images-preview" *ngIf="data.images?.length">
+      <div class="image-block" *ngFor="let img of data.images; let i = index" [ngClass]="getAlignmentClass(img.alignment)">
+        <img [src]="img.src" alt="Uploaded Image" />
+        <div class="controls">
+          <select [(ngModel)]="img.alignment">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right">Right</option>
+          </select>
+          <button (click)="removeImage(i)">×</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Preview Mode -->
+  <ng-template #previewMode>
+    <div class="images-preview" *ngIf="data.images?.length; else noImages">
+      <div class="image-block" *ngFor="let img of data.images" [ngClass]="getAlignmentClass(img.alignment)">
+        <img [src]="img.src" alt="Preview Image" />
+      </div>
+    </div>
+    <ng-template #noImages>
+      <p class="no-images">No images uploaded.</p>
+    </ng-template>
+  </ng-template>
+</div>

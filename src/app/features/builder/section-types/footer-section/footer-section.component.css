@@ -1,0 +1,85 @@
+/* .footer-section.readonly input[readonly],
+.footer-section.readonly textarea[readonly] {
+  cursor: not-allowed;
+}
+
+.footer-section.readonly .btn {
+  display: none;
+} */
+
+
+.footer-section {
+  max-width: 720px;
+  margin: auto;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+/* Ensure textarea looks right */
+textarea.input {
+  resize: vertical;
+}
+
+/* Smaller button size */
+button.btn {
+  padding: 4px 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  height: auto;
+}
+
+button.btn-sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* Fix input group spacing */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.preview-box {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.preview-title {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 0.5rem;
+}
+
+.preview-subtitle {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}

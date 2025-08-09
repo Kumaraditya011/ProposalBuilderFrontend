@@ -1,0 +1,44 @@
+.ql-container {
+    pointer-events: auto !important;
+    z-index: 1 !important;
+    opacity: 1 !important;
+  }
+  /* Quill font classes mapping */
+.ql-font-roboto {
+    font-family: 'Roboto', sans-serif;
+  }
+  .ql-font-lato {
+    font-family: 'Lato', sans-serif;
+  }
+  .ql-font-merriweather {
+    font-family: 'Merriweather', serif;
+  }
+  .ql-font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+  }
+  .ql-font-open-sans {
+    font-family: 'Open Sans', sans-serif;
+  }
+  .ql-font-arial {
+    font-family: 'Arial', sans-serif;
+  }
+  .ql-font-georgia {
+    font-family: 'Georgia', serif;
+  }
+  .ql-font-courier-new {
+    font-family: 'Courier New', monospace;
+  }
+  .ql-font-times-new-roman {
+    font-family: 'Times New Roman', serif;
+  }
+  .ql-font-verdana {
+    font-family: 'Verdana', sans-serif;
+  }
+  
+  /* Optional styling for the editor container */
+  .ql-editor {
+    min-height: 300px;
+    font-size: 16px;
+    padding: 10px;
+  }
+  

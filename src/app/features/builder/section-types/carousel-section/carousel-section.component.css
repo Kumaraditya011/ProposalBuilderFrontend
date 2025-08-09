@@ -1,0 +1,101 @@
+.carousel-section {
+    background: #fff;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    max-width: 650px;
+    margin: 2rem auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+  }
+  
+  .carousel-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+  }
+  
+  .carousel-item {
+    background: #f9f9f9;
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #444;
+    font-size: 1rem;
+    text-align: left;
+  }
+  
+  input {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease-in-out;
+  }
+  
+  input:focus:not([readonly]) {
+    border-color: #007bff;
+    outline: none;
+  }
+  
+  .remove-btn,
+  .add-btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    color: white;
+    font-size: 1rem;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  .remove-btn {
+    background-color: #dc3545;
+    align-self: flex-start;
+    width: auto;
+  }
+  
+  .remove-btn:hover {
+    background-color: #c82333;
+  }
+  
+  .add-btn {
+    background-color: #007bff;
+    margin-top: 1rem;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .add-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  /* Readonly styles */
+  .carousel-section.readonly input {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  .carousel-section.readonly .remove-btn,
+  .carousel-section.readonly .add-btn {
+    display: none;
+  }
+  

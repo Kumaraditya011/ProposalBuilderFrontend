@@ -1,0 +1,60 @@
+<div class="header-section">
+
+  <!-- Editable Mode -->
+  <ng-container *ngIf="!readOnly; else previewMode">
+    
+    <input
+      [(ngModel)]="data.title"
+      placeholder="Header Title"
+      class="input title-input"
+      aria-label="Header Title"
+    />
+
+    <input
+      [(ngModel)]="data.subtitle"
+      placeholder="Subtitle"
+      class="input subtitle-input"
+      aria-label="Subtitle"
+    />
+
+    <div class="form-grid">
+
+      <label>
+        <span>Alignment</span>
+        <select [(ngModel)]="data.alignment" class="input">
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Family</span>
+        <select [(ngModel)]="data.fontFamily" class="input">
+          <option *ngFor="let font of fontFamilies" [value]="font.value">{{ font.label }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Size</span>
+        <select [(ngModel)]="data.fontSize" class="input">
+          <option *ngFor="let size of fontSizes" [value]="size.value">{{ size.label }}</option>
+        </select>
+      </label>
+
+    </div>
+  </ng-container>
+
+  <!-- Read-only Preview Mode -->
+  <ng-template #previewMode>
+    <div
+      [ngClass]="alignmentClass"
+      [ngStyle]="{ 'font-family': data.fontFamily, 'font-size': fontSizeMap[data.fontSize] }"
+      class="preview-box"
+    >
+      <p class="preview-title">{{ data.title || 'Header Title' }}</p>
+      <p class="preview-subtitle" *ngIf="data.subtitle">{{ data.subtitle || 'Subtitle goes here' }}</p>
+    </div>
+  </ng-template>
+
+</div>

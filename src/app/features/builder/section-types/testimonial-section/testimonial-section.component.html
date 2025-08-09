@@ -1,0 +1,74 @@
+<div class="testimonial-section space-y-4">
+    <h3 class="text-xl font-semibold mb-4">Testimonials</h3>
+  
+    <ng-container *ngIf="!readOnly; else previewMode">
+      <div
+        *ngFor="let item of data.testimonials; let i = index"
+        class="p-4 border border-gray-200 rounded-md space-y-2"
+      >
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Name</label>
+          <input
+            [(ngModel)]="item.name"
+            class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Name"
+          />
+        </div>
+  
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Testimonial</label>
+          <textarea
+            [(ngModel)]="item.content"
+            rows="3"
+            class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Testimonial content..."
+          ></textarea>
+        </div>
+  
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Image URL</label>
+          <input
+            [(ngModel)]="item.imageUrl"
+            class="w-full border border-gray-300 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="https://example.com/image.jpg"
+          />
+        </div>
+  
+        <div *ngIf="item.imageUrl" class="w-24 h-24 overflow-hidden rounded-md">
+          <img [src]="item.imageUrl" alt="Preview" class="object-cover w-full h-full" />
+        </div>
+  
+        <button
+          class="text-sm text-red-500 hover:underline"
+          (click)="removeTestimonial(i)"
+        >
+          Remove
+        </button>
+      </div>
+  
+      <button
+        class="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+        (click)="addTestimonial()"
+      >
+        Add Testimonial
+      </button>
+    </ng-container>
+  
+    <!-- ReadOnly / Preview Mode -->
+    <ng-template #previewMode>
+      <div
+        *ngFor="let item of data.testimonials"
+        class="p-4 border border-gray-100 rounded-md bg-white shadow-sm space-y-2"
+      >
+        <h4 class="text-lg font-semibold text-gray-800">{{ item.name }}</h4>
+        <p class="text-gray-700 whitespace-pre-line">{{ item.content }}</p>
+        <img
+          *ngIf="item.imageUrl"
+          [src]="item.imageUrl"
+          alt="User Image"
+          class="w-20 h-20 object-cover rounded-full border border-gray-300 mt-2"
+        />
+      </div>
+    </ng-template>
+  </div>
+  

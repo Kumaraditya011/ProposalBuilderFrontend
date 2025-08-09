@@ -1,0 +1,117 @@
+<div class="pricing-section">
+  <!-- Editable Title -->
+  <div *ngIf="!readOnly; else readonlyHeader" class="mb-3">
+    <input [(ngModel)]="data.title"
+           class="form-control form-control-lg"
+           placeholder="Enter Section Title" />
+  </div>
+  <ng-template #readonlyHeader>
+    <h3 class="h4">{{ data.title }}</h3>
+  </ng-template>
+
+  <!-- Editable Mode -->
+  <ng-container *ngIf="!readOnly; else previewMode">
+    <div class="row">
+      <div
+        *ngFor="let plan of data.plans; let i = index; trackBy: trackByIndex"
+        class="col-md-6 mb-4"
+      >
+        <div class="card h-100">
+          <div class="card-body">
+            <input
+              [(ngModel)]="plan.title"
+              placeholder="Plan Title"
+              class="form-control mb-2"
+            />
+
+            <input
+              [(ngModel)]="plan.price"
+              placeholder="Price"
+              class="form-control mb-2"
+            />
+
+            <div>
+              <h5 class="mb-2">Features</h5>
+              <div
+                *ngFor="let feature of plan.features; let fi = index; trackBy: trackByIndex"
+                class="input-group mb-2"
+              >
+                <input
+                  [(ngModel)]="plan.features[fi]"
+                  class="form-control"
+                  placeholder="Feature"
+                />
+                <button
+                  class="btn btn-outline-danger"
+                  (click)="removeFeature(i, fi)"
+                  type="button"
+                >
+                  &times;
+                </button>
+              </div>
+              <button
+                class="btn btn-link p-0"
+                (click)="addFeature(i)"
+                type="button"
+              >
+                + Add Feature
+              </button>
+            </div>
+
+            <input
+              [(ngModel)]="plan.buttonText"
+              placeholder="Link Text"
+              class="form-control mt-3 mb-2"
+            />
+
+            <input
+              [(ngModel)]="plan.buttonLink"
+              placeholder="Link (URL)"
+              class="form-control"
+            />
+
+            <button
+              class="btn btn-sm btn-outline-danger mt-3"
+              (click)="removePlan(i)"
+              type="button"
+            >
+              Remove Plan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-success" (click)="addPlan()" type="button">
+      + Add Plan
+    </button>
+  </ng-container>
+
+  <!-- ReadOnly Preview Mode -->
+  <ng-template #previewMode>
+    <div class="row">
+      <div
+        *ngFor="let plan of data.plans"
+        class="col-md-6 mb-4"
+      >
+        <div class="card h-100 border-secondary">
+          <div class="card-body">
+            <h5 class="card-title">{{ plan.title }}</h5>
+            <h6 class="card-subtitle mb-2 text-muted">{{ plan.price }}</h6>
+            <ul class="list-unstyled">
+              <li *ngFor="let feature of plan.features">
+                * {{ feature }}
+              </li>
+            </ul>
+            <p *ngIf="plan.buttonText || plan.buttonLink" class="mt-2 mb-0">
+              <span>{{ plan.buttonText }}:</span>
+              <a [href]="plan.buttonLink" target="_blank" rel="noopener noreferrer">
+                 {{plan.buttonLink}}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,344 @@
+:host {
+    display: block;
+    height: 100%;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+  }
+  
+  /* Layout */
+  .builder-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    width: 280px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e6ed;
+    padding: 24px 16px;
+    overflow-y: auto;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+  }
+  
+  .sidebar h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  /* Drag Handle Icon */
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: #f1f3f7;
+    border: 1px solid #d9dee8;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    cursor: grab;
+    transition: background 0.2s ease;
+  }
+  
+  .sidebar-item::before {
+    content: "⠿";
+    font-size: 16px;
+    color: #555;
+  }
+  
+  .sidebar-item:hover,
+  .sidebar-item:focus {
+    background-color: #e6ecf3;
+    outline: none;
+  }
+  
+  /* Builder Area */
+  .builder-area {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    background-color: #f9fafb;
+  }
+  
+  .builder-area h3 {
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #222;
+  }
+  
+  .empty-state {
+    border: 2px dashed #b0b8c4;
+    padding: 50px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    background-color: #fafbfc;
+    border-radius: 10px;
+  }
+  
+  /* Section UI */
+  .section-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e1e4ea;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    animation: fadeInSlide 0.3s ease;
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8ebf0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+  }
+  
+  .section-header h4 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+  }
+  
+  .section-header button {
+    font-size: 0.85rem;
+    background-color: #f44336;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .section-header button:hover {
+    background-color: #d32f2f;
+  }
+  
+  .section-content {
+    padding-top: 10px;
+  }
+  
+  /* Scrollbar styling */
+  .sidebar::-webkit-scrollbar,
+  .builder-area::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .sidebar::-webkit-scrollbar-thumb,
+  .builder-area::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+  }
+  
+  /* 🔄 Responsive Layout */
+  @media (max-width: 768px) {
+    .builder-container {
+      flex-direction: column;
+    }
+  
+    .sidebar {
+      width: 100%;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid #e0e6ed;
+      box-shadow: none;
+    }
+  
+    .builder-area {
+      padding: 16px;
+    }
+  }
+  
+  /* 🌙 Dark Mode Styling */
+  :host-context(.dark-mode),
+  body.dark-mode :host {
+    background-color: #1e1e2f;
+    color: #e0e0e0;
+  }
+  
+  :host-context(.dark-mode) .sidebar,
+  body.dark-mode .sidebar {
+    background-color: #2b2c3b;
+    border-color: #444;
+  }
+  
+  :host-context(.dark-mode) .sidebar h3,
+  body.dark-mode .sidebar h3 {
+    color: #ddd;
+  }
+  
+  :host-context(.dark-mode) .sidebar-item,
+  body.dark-mode .sidebar-item {
+    background-color: #3a3b4c;
+    border-color: #555;
+    color: #ccc;
+  }
+  
+  :host-context(.dark-mode) .sidebar-item:hover,
+  body.dark-mode .sidebar-item:hover {
+    background-color: #4a4b5c;
+  }
+  
+  :host-context(.dark-mode) .builder-area,
+  body.dark-mode .builder-area {
+    background-color: #272738;
+  }
+  
+  :host-context(.dark-mode) .section-wrapper,
+  body.dark-mode .section-wrapper {
+    background-color: #2f3045;
+    border-color: #444;
+  }
+  
+  :host-context(.dark-mode) .section-header h4,
+  body.dark-mode .section-header h4 {
+    color: #eee;
+  }
+  
+  :host-context(.dark-mode) .empty-state,
+  body.dark-mode .empty-state {
+    background-color: #333;
+    color: #aaa;
+    border-color: #555;
+  }
+  
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: transparent;
+    justify-content: flex-end;
+  }
+  
+  /* Toggle switch */
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+  }
+  
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 24px;
+  }
+  
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+  }
+  
+  .switch input:checked + .slider {
+    background-color: #2196f3;
+  }
+  
+  .switch input:checked + .slider:before {
+    transform: translateX(22px);
+  }
+  .drag-icon {
+    width: 20px;
+    height: 20px;
+    fill: #666;
+    flex-shrink: 0;
+  }
+  /* Fade-in animation for dropped sections */
+
+  
+  @keyframes fadeInSlide {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Slight scale while dragging (optional, for better UX) */
+  .cdk-drag-preview {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+  }
+  .builder-buttons {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  .builder-buttons button {
+    background-color: #007bff;
+    border: none;
+    color: white;
+    padding: 0.55rem 1.3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.35);
+    user-select: none;
+    white-space: nowrap;
+  }
+  
+  .builder-buttons button:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 10px rgba(0, 86, 179, 0.5);
+  }
+  
+  .builder-buttons button:active {
+    background-color: #00408d;
+    box-shadow: none;
+  }
+  
+  .builder-buttons button:focus {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+  }
+  
+  /* Responsive: stack on small screens */
+  @media (max-width: 480px) {
+    .builder-buttons {
+      flex-direction: column;
+    }
+    .builder-buttons button {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  .pdf-container {
+    background-color: #ffffff !important;
+    color: #000 !important;
+  }

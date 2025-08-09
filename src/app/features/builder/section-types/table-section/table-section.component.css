@@ -1,0 +1,19 @@
+.table-section {
+  background-color: #fff;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+}
+
+.table-section input.form-control {
+  min-width: 120px;
+}
+
+.table-section th,
+.table-section td {
+  vertical-align: middle;
+}
+
+.table-section .btn {
+  white-space: nowrap;
+}
