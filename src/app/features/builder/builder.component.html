@@ -1,131 +1,135 @@
-
-  <div class="builder-buttons">
-    <button (click)="savePageToLocal()">Save Page</button>
-    <button (click)="goToPreview()">Preview Page</button>
-    <button (click)="generatePdf()">Export as PDF</button>
-  </div>
-
-<div class="builder-container">
-    <!-- Sidebar with draggable sections -->
-    <div class="sidebar" cdkDropList [cdkDropListData]="sidebarSections" [cdkDropListConnectedTo]="['builderList']">
-      <h3>Available Sections</h3>
-      <div
-        *ngFor="let section of sidebarSections"
-        class="sidebar-item"
-        cdkDrag
-        [cdkDragData]="section"
-        tabindex="0"
-        role="button"
-        [attr.aria-label]="'Drag ' + section.name"
-      >
-        {{ section.name }}
-      </div>
+<!-- Main wrapper for the entire component -->
+<div class="builder-component-wrapper">
+  
+  <!-- Enhanced fixed header -->
+  <header class="editor-header">
+    <h1 class="editor-title">Document Editor</h1>
+    <div class="editor-actions">
+      <button class="editor-btn btn-secondary" (click)="goToDashboard()">
+        <i class="fas fa-th-large"></i>
+        <span >Dashboard</span>
+      </button>
+      <button class="editor-btn btn-primary"(click)="savePageToLocal()">
+        <i class="fas fa-save"></i>
+        <span >Save Page</span>
+      </button>
+      <button class="editor-btn btn-secondary" (click)="goToPreview()">
+        <i class="fas fa-eye"></i>
+        <span>Preview Page</span>
+      </button>
+      <button 
+      class="editor-btn btn-secondary"
+        (click)="generatePdf()" [disabled]="!builderSections || builderSections.length === 0">
+        <i class="fas fa-file-export"></i>
+        <span>Export PDF</span>
+      </button>
     </div>
+  </header>
   
-    <!-- Builder drop area -->
-    <div class="builder-area" cdkDropList id="builderList" [cdkDropListData]="builderSections" [cdkDropListConnectedTo]="['sidebar']" (cdkDropListDropped)="drop($event)">
-      <h3>Page Builder</h3>
-  
-      <!-- Empty state -->
-      <div class="empty-state" *ngIf="builderSections.length === 0">
-        Drag and drop sections here to build your page
-      </div>
-  
-      <!-- Render added sections -->
-      <div class="section-wrapper" *ngFor="let section of builderSections; let i = index" cdkDrag>
-        <div class="section-header">
-          <h4>{{ section.name }}</h4>
-          <button
-            class="btn btn-danger btn-sm"
-            [attr.aria-label]="'Remove ' + section.name"
-            (click)="removeSection(i)"
+  <!-- Main Editor layout using Bootstrap's grid system -->
+  <div class="editor-layout">
+    
+
+      <!-- Sidebar with draggable sections -->
+        <aside class="sidebar">
+          <h3 class="sidebar-title">Available Sections</h3>
+          <div
+          class="sidebar-sections"
+            cdkDropList
+            [cdkDropListData]="sidebarSections"
+            [cdkDropListConnectedTo]="['builderList']"
           >
-            Remove
-          </button>
-        </div>
+            <div
+              *ngFor="let section of sidebarSections"
+              class="sidebar-item"
+              cdkDrag
+              [cdkDragData]="section"
+              tabindex="0"
+              role="button"
+              [attr.aria-label]="'Drag ' + section.name"
+            >
+            <i class="fas fa-grip-lines"></i>
+            <span class="sidebar-item-name">{{ section.name }}</span>
+            </div>
+          </div>
+        </aside>
   
-        <div class="section-content">
-          <!-- Dynamic section component rendering -->
-          <ng-container [ngSwitch]="section.type">
-  
-            <app-text-section
-              *ngSwitchCase="'text'"
-              [data]="section.data"
-              [readOnly]="false"
-            ></app-text-section>
-
-            <app-image-section
-              *ngSwitchCase="'image'"
-              [data]="section.data"
-              (dataChange)="updateSectionData(i, $event)"
-              [readOnly]="false"
-            ></app-image-section>
-
-            <app-header-section
-            *ngSwitchCase="'header'"
-            [data]="section.data"
-            [readOnly]="false"
-          ></app-header-section>
-
-          <app-table-section
-          *ngSwitchCase="'table'"
-          [data]="section.data"
-          (dataChange)="updateSectionData(i, $event)"
-          [readOnly]="false"
-        ></app-table-section>
-
-        <app-pricing-section
-          *ngSwitchCase="'pricing'"
-          [data]="section.data"
-          [readOnly]="false"
-        ></app-pricing-section>
-
-        <app-footer-section
-          *ngSwitchCase="'footer'"
-          [data]="section.data"
-          [readOnly]="false"
-        ></app-footer-section>
-
-        <app-divider-section
-          *ngSwitchCase="'divider'"
-          [readOnly]="false"
-        ></app-divider-section>
-            <!-- Fallback if no matching component -->
-            <div *ngSwitchDefault>Section type "{{ section.type }}" not implemented.</div>
-          </ng-container>
-        </div>
-      </div>
-    </div>
+      <!-- Builder drop area -->
+      
+        <main class="builder-area">
+          <h3 class="builder-title">Page Builder</h3>
+      
+          <div class="builder-drop-zone" cdkDropList id="builderList" [cdkDropListData]="builderSections" [cdkDropListConnectedTo]="['sidebar']" (cdkDropListDropped)="drop($event)">
+            
+            <!-- Empty state -->
+            <div class="empty-state card text-center p-5 border-dashed" *ngIf="builderSections.length === 0">
+              <i class="fas fa-hand-pointer fa-3x mb-3 empty-state-icon"></i>
+              <p class="lead mb-0 text-muted">Drag and drop sections here to build your page</p>
+            </div>
+            
+            <!-- Render added sections -->
+            <div class="builder-section" *ngFor="let section of builderSections; let i = index" cdkDrag>
+                <div class="section-drag-handle" cdkDragHandle>
+                  <i class="fas fa-grip-vertical"></i>
+                </div>
+                <div class="section-content-wrapper">
+                  <div class="section-header">
+                    <h4 class="section-title">{{ section.name }}</h4>
+                    <button
+                    class="remove-btn"
+                      [attr.aria-label]="'Remove ' + section.name"
+                      (click)="removeSection(i)"
+                    >
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+            
+                  <div class="section-component-container">
+                    <!-- Dynamic section component rendering -->
+                    <ng-container [ngSwitch]="section.type">
+                      <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="false"></app-text-section>
+                      <app-image-section *ngSwitchCase="'image'" [data]="section.data" (dataChange)="updateSectionData(i, $event)" [readOnly]="false"></app-image-section>
+                      <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="false"></app-header-section>
+                      <app-table-section *ngSwitchCase="'table'" [data]="section.data" (dataChange)="updateSectionData(i, $event)" [readOnly]="false"></app-table-section>
+                      <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="false"></app-pricing-section>
+                      <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="false"></app-footer-section>
+                      <app-divider-section *ngSwitchCase="'divider'" [readOnly]="false"></app-divider-section>
+                      <div *ngSwitchDefault>Section type "{{ section.type }}" not implemented.</div>
+                    </ng-container>
+                  </div>
+                </div>
+            </div>
+          </div>
+        </main>
   </div>
-  
+</div>
 
-  <!-- Hidden preview content to be exported as PDF -->
-<div #pdfContent id="pdfContent" class="pdf-container" style=" padding: 2rem; background: white; color: black;" class="preview-export">
-    <div *ngFor="let section of builderSections">
-      <ng-container [ngSwitch]="section.type">
-        <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>
-        <app-image-section *ngSwitchCase="'image'" [data]="section.data" [readOnly]="true"></app-image-section>
-        <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="true"></app-header-section>
-        <app-table-section *ngSwitchCase="'table'" [data]="section.data" [readOnly]="true"></app-table-section>
-        <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="true"></app-pricing-section>
-        <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="true"></app-footer-section>
-        <app-divider-section *ngSwitchCase="'divider'" [readOnly]="true"></app-divider-section>
-        <div *ngSwitchDefault>Unsupported section type</div>
-      </ng-container>
-    </div>
+<!-- Hidden preview content to be exported as PDF -->
+<div #pdfContent id="pdfContent" class="pdf-container">
+  <div *ngFor="let section of builderSections">
+    <ng-container [ngSwitch]="section.type">
+      <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>
+      <app-image-section *ngSwitchCase="'image'" [data]="section.data" [readOnly]="true"></app-image-section>
+      <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="true"></app-header-section>
+      <app-table-section *ngSwitchCase="'table'" [data]="section.data" [readOnly]="true"></app-table-section>
+      <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="true"></app-pricing-section>
+      <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="true"></app-footer-section>
+      <app-divider-section *ngSwitchCase="'divider'" [readOnly]="true"></app-divider-section>
+      <div *ngSwitchDefault>Unsupported section type</div>
+    </ng-container>
   </div>
+</div>
 
-  <!-- preview-modal.component.html -->
-<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+<!-- preview-modal.component.html -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-labelledby="previewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Preview</h5>
-        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+        <h5 class="modal-title" id="previewModalLabel">Preview</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" (click)="closeModal()"></button>
       </div>
       <div class="modal-body">
-        <!-- Modal Content -->
-        <app-page-preview [calledFrom]="'builder'" ></app-page-preview>
+        <app-page-preview [calledFrom]="'builder'"></app-page-preview>
       </div>
     </div>
   </div>

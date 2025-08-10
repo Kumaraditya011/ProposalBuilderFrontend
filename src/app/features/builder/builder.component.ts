@@ -313,5 +313,7 @@ export class BuilderComponent implements AfterViewInit {
       this.modalInstance = new Modal(modalEl);
     }
   }
-  
+  goToDashboard(){
+    this.router.navigate(['/dashboard']); 
+  }
 }

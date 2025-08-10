@@ -35,7 +35,7 @@ import { PdfExportService } from '../builder/pdf-export.service';
   styleUrl: './edit-builder.component.css'
 })
 export class EditBuilderComponent implements OnInit,AfterViewInit{
-   @ViewChild('pdfContent', { static: false }) pdfContentRef!: ElementRef;
+   @ViewChild('pdfContentEdit', { static: false }) pdfContentRef!: ElementRef;
     private modalInstance: Modal | null = null;
   pageData: any
   sections: any[] = [];
@@ -172,6 +172,10 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
   }
 
   generatePdf(): void {
+    if (!this.pdfContentRef || !this.pdfContentRef.nativeElement) {
+      console.error("PDF content element is not available. Cannot generate PDF.");
+      return;
+    }
     const content = this.pdfContentRef.nativeElement;
   
     const images = content.querySelectorAll('img');
@@ -204,6 +208,11 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
     });
   }
   ngAfterViewInit() {
+    console.log("editor viewinit called");
+    
+    if (this.pdfContentRef) {
+      console.log('The element for PDF generation is now available in the DOM.');
+    }
     const modalEl = document.getElementById('editPreviewModal');
     if (modalEl) {
       this.modalInstance = new Modal(modalEl);

@@ -17,7 +17,7 @@
           <i class="fas fa-eye"></i>
           <span>Preview</span>
         </button>
-        <button class="editor-btn btn-secondary" (click)="generatePdf()">
+        <button class="editor-btn btn-secondary"  [disabled]="!pageData.sections || pageData.sections.length === 0" (click)="generatePdf()">
           <i class="fas fa-file-export"></i>
           <span>Export PDF</span>
         </button>
@@ -92,6 +92,22 @@
         </div>
       </main>
   
+    </div>
+  </div>
+
+   <!-- Hidden preview content to be exported as PDF -->
+<div #pdfContentEdit id="pdfContentEdit" class="pdf-container" style=" padding: 2rem; background: white; color: black;" class="preview-export" *ngIf="this.pageData.sections && this.pageData.sections.length">
+    <div *ngFor="let section of this.pageData.sections">
+      <ng-container [ngSwitch]="section.type">
+        <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>
+        <app-image-section *ngSwitchCase="'image'" [data]="section.data" [readOnly]="true"></app-image-section>
+        <app-header-section *ngSwitchCase="'header'" [data]="section.data" [readOnly]="true"></app-header-section>
+        <app-table-section *ngSwitchCase="'table'" [data]="section.data" [readOnly]="true"></app-table-section>
+        <app-pricing-section *ngSwitchCase="'pricing'" [data]="section.data" [readOnly]="true"></app-pricing-section>
+        <app-footer-section *ngSwitchCase="'footer'" [data]="section.data" [readOnly]="true"></app-footer-section>
+        <app-divider-section *ngSwitchCase="'divider'" [readOnly]="true"></app-divider-section>
+        <div *ngSwitchDefault>Unsupported section type</div>
+      </ng-container>
     </div>
   </div>
 
