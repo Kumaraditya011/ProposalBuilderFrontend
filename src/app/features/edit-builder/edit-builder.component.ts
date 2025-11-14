@@ -14,7 +14,6 @@ import { DividerSectionComponent } from '../builder/section-types/divider-sectio
 import html2pdf from 'html2pdf.js';
 import { Modal } from 'bootstrap';
 import { PagePreviewComponent } from '../builder/page-preview/page-preview.component';
-import { PdfExportService } from '../builder/pdf-export.service';
 @Component({
   selector: 'app-edit-builder',
   standalone: true,
@@ -54,7 +53,6 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
     private pageDataService: PageDataService,
     private router: Router,
     private route: ActivatedRoute,
-     private pdfExportService: PdfExportService,
   ) {}
 
   ngOnInit() {
@@ -165,10 +163,6 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
   }
   closeModal() {
     this.modalInstance?.hide();
-  }
-  downloadPdf() {
-    const container = this.pdfContentRef.nativeElement;
-    this.pdfExportService.exportHtmlToPdf(container, 'BuilderExport.pdf');
   }
 
   generatePdf(): void {

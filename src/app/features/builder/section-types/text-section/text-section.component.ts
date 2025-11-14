@@ -1,12 +1,11 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component,ElementRef,Input, ViewChild } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { QuillEditorComponent, QuillModule } from 'ngx-quill';
 
 @Component({
   selector: 'app-text-section',
   standalone: true,
-  imports: [CommonModule,FormsModule,QuillModule,ReactiveFormsModule],
+  imports: [CommonModule,FormsModule,ReactiveFormsModule],
   templateUrl: './text-section.component.html',
   styleUrl: './text-section.component.css'
 

@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Store } from '@ngrx/store';
-import { selectUsername } from '../../auth/state/auth.selectors';
-import { logout } from '../../auth/state/auth.actions';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { PageDataService } from '../../../page-data.service';
@@ -16,10 +13,9 @@ import { PageDataService } from '../../../page-data.service';
 export class DashboardComponent implements OnInit{
   // username$: Observable<string | null>;
   pages: any[] = [];
-  constructor(private store: Store, private router: Router,
+  constructor(private router: Router,
     private pageService: PageDataService,
   ) {
-    // this.username$ = this.store.select(selectUsername);
   }
 
   // logout() {

@@ -10,17 +10,8 @@ import { FormsModule } from '@angular/forms';
 import { FooterSectionComponent } from './section-types/footer-section/footer-section.component';
 import { DividerSectionComponent } from './section-types/divider-section/divider-section.component';
 import { Router } from '@angular/router';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
 import html2pdf from 'html2pdf.js';
-// import pdfMake from 'pdfmake/build/pdfmake';
-// import pdfFonts from 'pdfmake/build/vfs_fonts';
 
-// // Correctly assign vfs
-// (pdfMake as any).vfs = (pdfFonts as any).vfs || (pdfFonts as any).pdfMake?.vfs;
-
-import { PdfExporter } from './export-pdf';
-import { PdfExportService } from './pdf-export.service';
 import { PagePreviewComponent } from './page-preview/page-preview.component';
 declare var $: any;
 import { Modal } from 'bootstrap';
@@ -73,7 +64,6 @@ export class BuilderComponent implements AfterViewInit {
   previewData: any
 
   constructor(private router: Router,
-    private pdfExportService: PdfExportService,
     private pageDataService: PageDataService
   ) {}
   
@@ -231,10 +221,6 @@ export class BuilderComponent implements AfterViewInit {
   }
   closeModal() {
     this.modalInstance?.hide();
-  }
-  downloadPdf() {
-    const container = this.pdfContentRef.nativeElement;
-    this.pdfExportService.exportHtmlToPdf(container, 'BuilderExport.pdf');
   }
   // main function working
 
