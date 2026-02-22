@@ -106,6 +106,7 @@
 
 <!-- Hidden preview content to be exported as PDF -->
 <div #pdfContent id="pdfContent" class="pdf-container">
+
   <div *ngFor="let section of builderSections">
     <ng-container [ngSwitch]="section.type">
       <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>

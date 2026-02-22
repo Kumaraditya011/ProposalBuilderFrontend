@@ -1,17 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component,ElementRef,Input, ViewChild } from '@angular/core';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { QuillEditorComponent, QuillModule } from 'ngx-quill';
+import { AfterViewInit, Component,ElementRef,Input, OnInit, ViewChild } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-text-section',
   standalone: true,
-  imports: [CommonModule,FormsModule,QuillModule,ReactiveFormsModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './text-section.component.html',
   styleUrl: './text-section.component.css'
 
 })
-export class TextSectionComponent  {
+export class TextSectionComponent  implements OnInit{
   @Input() readOnly = false;
   html: string = '';
  
@@ -75,6 +74,14 @@ export class TextSectionComponent  {
     { label: 'Times New Roman', value: "'Times New Roman', serif" },
     { label: 'Verdana', value: "'Verdana', sans-serif" },
   ];
+
+  ngOnInit() {
+    if (!this.data.text) this.data.text = '';
+    if (!this.data.alignment) this.data.alignment = 'left';
+    if (!this.data.fontSize) this.data.fontSize = '16px';
+    if (!this.data.fontFamily) this.data.fontFamily = "'Roboto', sans-serif";
+    if (!this.data.lineHeight) this.data.lineHeight = '1.5';
+  }
   get alignment() {
     return this.data?.alignment || 'left';
   }

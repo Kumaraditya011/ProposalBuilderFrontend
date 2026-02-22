@@ -280,7 +280,7 @@
 }
 
   /* PDF export container */
-  .pdf-container {
+  /* .pdf-container {
     position: absolute !important;
     left: -9999px !important;
     width: 210mm !important;
@@ -289,8 +289,25 @@
     padding: 2rem !important;
     background: white !important;
     color: black !important;
-  }
+  } */
 
+  .pdf-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: -9999px !important;
+    width: 794px !important;
+    max-width: 794px !important;
+    min-height: 1123px !important;   /* A4 height at 96dpi */
+    height: auto !important;
+    padding: 40px !important;
+    background: white !important;
+    color: black !important;
+    overflow: visible !important;
+    z-index: -1 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    box-sizing: border-box !important;
+  }
 
   /* --- Responsive adjustments --- */
 @media (max-width: 960px) {

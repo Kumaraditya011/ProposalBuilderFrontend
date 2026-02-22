@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewEncapsulation } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -7,7 +7,8 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule,FormsModule],
   templateUrl: './header-section.component.html',
-  styleUrl: './header-section.component.css'
+  styleUrl: './header-section.component.css',
+  encapsulation: ViewEncapsulation.None
 
 })
 export class HeaderSectionComponent implements OnInit, OnChanges {
@@ -56,12 +57,23 @@ export class HeaderSectionComponent implements OnInit, OnChanges {
     if (!this.data.alignment) this.data.alignment = 'center';
     if (!this.data.fontFamily) this.data.fontFamily = "'Roboto', sans-serif";
     if (!this.data.fontSize) this.data.fontSize = 'text-2xl';
+
+    if (!this.data.subalignment) this.data.subalignment = 'center';
+    if (!this.data.subfontFamily) this.data.subfontFamily = "'Roboto', sans-serif";
+    if (!this.data.subfontSize) this.data.subfontSize = 'text-2xl';
   }
   get alignmentClass() {
     return {
       'text-left': this.data.alignment === 'left',
       'text-center': this.data.alignment === 'center',
       'text-right': this.data.alignment === 'right',
+    };
+  }
+  get subalignmentClass() {
+    return {
+      'text-left': this.data.subalignment === 'left',
+      'text-center': this.data.subalignment === 'center',
+      'text-right': this.data.subalignment === 'right',
     };
   }
   ngOnChanges(changes: SimpleChanges) {
@@ -72,6 +84,10 @@ export class HeaderSectionComponent implements OnInit, OnChanges {
       if (!current.alignment) current.alignment = 'center';
       if (!current.fontFamily) current.fontFamily = "'Roboto', sans-serif";
       if (!current.fontSize) current.fontSize = 'text-2xl';
+
+      if (!current.subalignment) current.alignment = 'center';
+      if (!current.subfontFamily) current.fontFamily = "'Roboto', sans-serif";
+      if (!current.subfontSize) current.fontSize = 'text-2xl';
     }
   }
   emitChange() {
@@ -85,4 +101,7 @@ interface HeaderData {
   alignment: string;
   fontFamily: string;
   fontSize: string;
+  subalignment: string;
+  subfontFamily: string;
+  subfontSize: string;
 }

@@ -94,10 +94,10 @@
   
   /* --- Document Content Area --- */
   .preview-document-container {
-    padding-top: 8rem; /* Creates space for the fixed header */
+    /* padding-top: 8rem;  */
     display: flex;
     justify-content: center;
-    padding-bottom: 2rem;
+    /* padding-bottom: 2rem; */
   }
   
   .document-page {

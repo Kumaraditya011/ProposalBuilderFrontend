@@ -98,7 +98,11 @@ export class BuilderComponent implements AfterViewInit {
       case 'text':
         return { text: '' };
         case 'text-editor':
-          return { text: '' };
+          return { text: '',
+            alignment: 'left',
+            fontSize: '16px',
+            fontFamily: "'Roboto', sans-serif",
+            lineHeight: '1.5'};
       case 'image':
         return { images: [] }
       case 'video':
@@ -218,8 +222,12 @@ export class BuilderComponent implements AfterViewInit {
       .padStart(5, '0');
   }
   goToPreview() {
-    const jsonData = JSON.stringify(this.getPageJson());
-    localStorage.setItem('savedPage', jsonData);
+    const jsonData = this.getPageJson(); //JSON.stringify(this.getPageJson());
+    console.log("goToPreview", jsonData);
+    
+    // localStorage.setItem('savedPage', jsonData);
+    this.pageDataService.setPageData(jsonData);
+
     setTimeout(() => {
       // $('#previewModal').modal('show')
       // $('.modal-backdrop').remove();
@@ -253,8 +261,9 @@ export class BuilderComponent implements AfterViewInit {
   //   html2pdf().from(content).set(options).save();
   // }
 
-  generatePdf(): void {
+  generatePdf1(): void {
     const content = this.pdfContentRef.nativeElement;
+    console.log(content);
   
     const images = content.querySelectorAll('img');
     const imgElements = Array.from(images) as HTMLImageElement[];
@@ -267,9 +276,12 @@ export class BuilderComponent implements AfterViewInit {
           })
     );
   
+    console.log("Height:", content.offsetHeight);
+console.log("Width:", content.offsetWidth);
+console.log("Sections:", this.builderSections);
     Promise.all(loadPromises).then(() => {
       const options = {
-        margin: 0, // Inches
+        margin: 0, 
         filename: 'GeneratedDocument.pdf',
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: {
@@ -285,7 +297,52 @@ export class BuilderComponent implements AfterViewInit {
       html2pdf().set(options).from(content).save();
     });
   }
+  generatePdf(): void {
+    const content = this.pdfContentRef.nativeElement;
   
+    setTimeout(() => {
+      html2canvas(content, {
+        scale: 2,
+        useCORS: true,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: 794,
+        backgroundColor: '#ffffff',
+        onclone: (clonedDoc: Document) => {
+          const el = clonedDoc.getElementById('pdfContent');
+          if (el) {
+            el.style.position = 'relative';
+            el.style.left = '0';
+            el.style.top = '0';
+            el.style.width = '794px';
+            el.style.minHeight = '1123px';
+            el.style.background = 'white';
+          }
+        }
+      }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        
+        console.log('Canvas w:', canvas.width, 'h:', canvas.height);
+        console.log('imgData length:', imgData.length);
+        console.log('imgData preview:', imgData.substring(0, 50));
+  
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'px',
+          format: [794, 1123],
+          hotfixes: ['px_scaling']
+        });
+  
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        
+        console.log('PDF page width:', pdfWidth, 'height:', pdfHeight);
+  
+        pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save('GeneratedDocument.pdf');
+      });
+    }, 300);
+  }
   
   
 
@@ -308,6 +365,8 @@ export class BuilderComponent implements AfterViewInit {
   //   html2pdf().from(content).set(options).save();
   // }
   ngAfterViewInit() {
+    console.log("builder component");
+    
     const modalEl = document.getElementById('previewModal');
     if (modalEl) {
       this.modalInstance = new Modal(modalEl);

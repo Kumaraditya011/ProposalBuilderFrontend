@@ -1,28 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AuthComponent } from './features/auth/auth.component';
 import { DashboardComponent } from './features/dashboard/dashboard/dashboard.component';
 import { BuilderComponent } from './features/builder/builder.component';
 import { PagePreviewComponent } from './features/builder/page-preview/page-preview.component';
 import { EditBuilderComponent } from './features/edit-builder/edit-builder.component';
 
 export const routes: Routes = [
-  // {
-  //   path: '',
-  //   component: AuthComponent,
-  //   children: [
-  //     {
-  //       path: '',
-  //       redirectTo: 'login',
-  //       pathMatch: 'full'
-  //     },
-  //     {
-  //       path: 'login',
-  //       loadComponent: () =>
-  //         import('./features/auth/login/login.component').then((m) => m.LoginComponent),
-  //     },
-  //   ],
-  // },
 
   {
     path: '',

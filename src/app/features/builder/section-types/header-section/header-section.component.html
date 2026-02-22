@@ -43,6 +43,33 @@
       </label>
 
     </div>
+
+    <div class="form-grid">
+
+      <label>
+        <span>Subtitle Alignment</span>
+        <select [(ngModel)]="data.subalignment" class="input">
+          <option value="left">Left</option>
+          <option value="center">Center</option>
+          <option value="right">Right</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Family</span>
+        <select [(ngModel)]="data.subfontFamily" class="input">
+          <option *ngFor="let font of fontFamilies" [value]="font.value">{{ font.label }}</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Font Size</span>
+        <select [(ngModel)]="data.subfontSize" class="input">
+          <option *ngFor="let size of fontSizes" [value]="size.value">{{ size.label }}</option>
+        </select>
+      </label>
+
+    </div>
   </ng-container>
 
   <!-- Read-only Preview Mode -->
@@ -53,8 +80,17 @@
       class="preview-box"
     >
       <p class="preview-title">{{ data.title || 'Header Title' }}</p>
-      <p class="preview-subtitle" *ngIf="data.subtitle">{{ data.subtitle || 'Subtitle goes here' }}</p>
+      <!-- <p class="preview-subtitle" *ngIf="data.subtitle">{{ data.subtitle || 'Subtitle goes here' }}</p> -->
     </div>
+
+    <div
+    [ngClass]="subalignmentClass"
+    [ngStyle]="{ 'font-family': data.subfontFamily, 'font-size': fontSizeMap[data.subfontSize] }"
+    class="preview-box"
+  >
+    <!-- <p class="preview-title">{{ data.title || 'Header Title' }}</p> -->
+    <p class="preview-subtitle" *ngIf="data.subtitle">{{ data.subtitle || 'Subtitle goes here' }}</p>
+  </div>
   </ng-template>
 
 </div>

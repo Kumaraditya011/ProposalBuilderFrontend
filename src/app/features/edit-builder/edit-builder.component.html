@@ -96,7 +96,7 @@
   </div>
 
    <!-- Hidden preview content to be exported as PDF -->
-<div #pdfContentEdit id="pdfContentEdit" class="pdf-container" style=" padding: 2rem; background: white; color: black;" class="preview-export" *ngIf="this.pageData.sections && this.pageData.sections.length">
+<div #pdfContentEdit id="pdfContentEdit" class="pdf-container">
     <div *ngFor="let section of this.pageData.sections">
       <ng-container [ngSwitch]="section.type">
         <app-text-section *ngSwitchCase="'text'" [data]="section.data" [readOnly]="true"></app-text-section>
@@ -113,7 +113,7 @@
 
    <!-- preview-modal.component.html -->
 <div class="modal fade" id="editPreviewModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div  class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title">Preview</h5>

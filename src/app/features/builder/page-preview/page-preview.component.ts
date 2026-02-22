@@ -59,7 +59,11 @@ export class PagePreviewComponent implements OnInit,OnChanges{
     console.log("calledFrom",this.calledFrom);
     if(this.calledFrom!=undefined){
       this.pageDataService.pageData$.subscribe(data => {
-        this.sections = data;
+        if(data){
+          this.sections = data;
+        }else{
+          this.sections = []
+        }
         console.log("this.sections on modal",this.sections);
         
       });

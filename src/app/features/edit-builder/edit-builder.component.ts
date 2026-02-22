@@ -11,10 +11,12 @@ import { ImageSectionComponent } from '../builder/section-types/image-section/im
 import { HeaderSectionComponent } from '../builder/section-types/header-section/header-section.component';
 import { FooterSectionComponent } from '../builder/section-types/footer-section/footer-section.component';
 import { DividerSectionComponent } from '../builder/section-types/divider-section/divider-section.component';
-import html2pdf from 'html2pdf.js';
 import { Modal } from 'bootstrap';
 import { PagePreviewComponent } from '../builder/page-preview/page-preview.component';
 import { PdfExportService } from '../builder/pdf-export.service';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import html2pdf from 'html2pdf.js';
 @Component({
   selector: 'app-edit-builder',
   standalone: true,
@@ -171,7 +173,7 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
     this.pdfExportService.exportHtmlToPdf(container, 'BuilderExport.pdf');
   }
 
-  generatePdf(): void {
+  generatePdf1(): void {
     if (!this.pdfContentRef || !this.pdfContentRef.nativeElement) {
       console.error("PDF content element is not available. Cannot generate PDF.");
       return;
@@ -207,6 +209,55 @@ export class EditBuilderComponent implements OnInit,AfterViewInit{
       html2pdf().set(options).from(content).save();
     });
   }
+
+
+  generatePdf(): void {
+    const content = this.pdfContentRef.nativeElement;
+  
+    setTimeout(() => {
+      html2canvas(content, {
+        scale: 2,
+        useCORS: true,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: 794,
+        backgroundColor: '#ffffff',
+        onclone: (clonedDoc: Document) => {
+          const el = clonedDoc.getElementById('pdfContent');
+          if (el) {
+            el.style.position = 'relative';
+            el.style.left = '0';
+            el.style.top = '0';
+            el.style.width = '794px';
+            el.style.minHeight = '1123px';
+            el.style.background = 'white';
+          }
+        }
+      }).then((canvas) => {
+        const imgData = canvas.toDataURL('image/jpeg', 0.98);
+        
+        console.log('Canvas w:', canvas.width, 'h:', canvas.height);
+        console.log('imgData length:', imgData.length);
+        console.log('imgData preview:', imgData.substring(0, 50));
+  
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'px',
+          format: [794, 1123],
+          hotfixes: ['px_scaling']
+        });
+  
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        
+        console.log('PDF page width:', pdfWidth, 'height:', pdfHeight);
+  
+        pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+        pdf.save('GeneratedDocument.pdf');
+      });
+    }, 300);
+  }
+  
   ngAfterViewInit() {
     console.log("editor viewinit called");
     
